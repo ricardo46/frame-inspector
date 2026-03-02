@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run build && concurrently \"vite build --watch\" \"esbuild src/main/index.ts --bundle --outfile=dist/main.js --format=iife --platform=browser --watch\"",
     "build:ui": "vite build",
     "build:main": "esbuild src/main/index.ts --bundle --outfile=dist/main.js --format=iife --platform=browser",
     "build": "npm run build:ui && npm run build:main"
@@ -20,6 +20,7 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
+    "concurrently": "^9.2.1",
     "esbuild": "^0.27.3",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",

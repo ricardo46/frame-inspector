@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { NodeDetails } from "./features/components/NodeDetails/NodeDetails";
 
 function App() {
   useEffect(() => {
@@ -12,7 +13,7 @@ function App() {
     };
   }, []);
 
-  return <h1>Frame Inspector</h1>;
+  return <NodeDetails/>;
 }
 
 export default App;
